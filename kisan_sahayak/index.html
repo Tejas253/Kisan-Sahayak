@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b2a">
+  <meta name="description"
+    content="Kisan Sahayak helps Haryana farmers with crop guidance, plant health, irrigation, weather, mandi prices and farm profit planning.">
+  <title>Kisan Sahayak | Smart Farming for Haryana</title>
+  <link rel="icon" type="image/jpg" href="assets/kisan-sahayak-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Kisan Sahayak home">
+      <img class="brand-logo" src="assets/kisan-sahayak-logo.png" alt="Kisan Sahayak farmer logo">
+      <span>Kisan<span class="brand-light">Sahayak</span><small>SMART FARMING • HARYANA</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#crops">Crop guide</a><a href="#doctor">Plant doctor</a><a href="#markets">Mandi rates</a>
+      <a href="#tools">Farmer tools</a><a href="#resources">Resources</a>
+    </nav>
+    <a class="nav-cta" href="#dashboard">Explore dashboard <span>↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="pulse"></span> YOUR DIGITAL FARMING COMPANION</div>
+        <h1>Grow smarter.<br><em>Harvest better.</em></h1>
+        <p>Practical crop guidance, plant-health support and market information — designed with the needs of Haryana
+          farmers in mind.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#crops">Explore crop guide <span>→</span></a>
+          <a class="btn btn-ghost" href="#markets">Compare mandi prices</a>
+        </div>
+        <div class="hero-note"><span>✦</span> Knowledge for every season, from sowing to selling.</div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image"></div>
+        <div class="floating-card weather-float"><span class="float-icon">☀</span>
+          <div><b id="heroWeather">Haryana weather</b><small id="heroWeatherText">Check local conditions</small></div>
+        </div>
+        <div class="floating-card crop-float"><span class="crop-dot"></span>
+          <div><b>Farm-first guidance</b><small>Simple and practical steps</small></div>
+        </div>
+        <div class="hero-stamp"><strong>हरियाणा</strong><small>FARMING, FORWARD</small></div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><b>01</b><span>Understand your crops</span></div>
+      <div><b>02</b><span>Protect plant health</span></div>
+      <div><b>03</b><span>Use water wisely</span></div>
+      <div><b>04</b><span>Make informed decisions</span></div>
+    </section>
+
+    <section class="section dashboard-section" id="dashboard">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">FARMER DASHBOARD</div>
+          <h2>Your farm, <em>at a glance.</em></h2>
+          <p>Choose a district to see local weather and explore farming tools.</p>
+        </div>
+        <label class="district-select">YOUR DISTRICT
+          <select id="districtSelect">
+            <option>Hisar</option>
+            <option>Gurugram</option>
+            <option>Karnal</option>
+            <option>Sirsa</option>
+            <option>Rohtak</option>
+            <option>Ambala</option>
+            <option>Kurukshetra</option>
+            <option>Panipat</option>
+            <option>Sonipat</option>
+            <option>Jind</option>
+            <option>Fatehabad</option>
+            <option>Bhiwani</option>
+            <option>Charkhi Dadri</option>
+            <option>Faridabad</option>
+            <option>Palwal</option>
+            <option>Rewari</option>
+            <option>Mahendragarh</option>
+            <option>Kaithal</option>
+            <option>Yamunanagar</option>
+            <option>Panchkula</option>
+          </select>
+        </label>
+      </div>
+      <div class="dashboard-grid">
+        <article class="weather-card">
+          <div class="card-top"><span class="mini-label">LOCAL WEATHER</span><span class="live-pill"><i></i> LIVE
+              API</span></div>
+          <div class="weather-main">
+            <div>
+              <div class="temperature" id="temperature">--°</div>
+              <div id="weatherDescription">Fetching forecast…</div>
+            </div>
+            <div class="weather-symbol" id="weatherSymbol">☀</div>
+          </div>
+          <div class="weather-place" id="weatherPlace">Haryana, India</div>
+          <div class="weather-stats">
+            <div><small>HUMIDITY</small><b id="humidity">--%</b></div>
+            <div><small>WIND</small><b id="wind">-- km/h</b></div>
+            <div><small>RAINFALL</small><b id="rain">-- mm</b></div>
+          </div>
+          <p class="weather-foot" id="weatherFoot">Weather data is provided by Open-Meteo.</p>
+        </article>
+        <article class="season-card">
+          <div class="card-top"><span class="mini-label">SEASONAL FOCUS</span><span class="season-icon">✳</span></div>
+          <div class="season-name" id="seasonName">Rabi season</div>
+          <p id="seasonAdvice">Plan crop activities according to local conditions and official advisories.</p>
+          <a href="#crops" class="text-link">Explore seasonal crops <span>→</span></a>
+        </article>
+        <article class="quick-card">
+          <div class="card-top"><span class="mini-label">QUICK ACCESS</span><span class="quick-icon">↗</span></div>
+          <div class="quick-links">
+            <a href="#doctor"><span>⌕</span>
+              <div><b>Plant doctor</b><small>Check visible symptoms</small></div><i>→</i>
+            </a>
+            <a href="#calculator"><span>₹</span>
+              <div><b>Profit calculator</b><small>Estimate farm returns</small></div><i>→</i>
+            </a>
+            <a href="#markets"><span>⌁</span>
+              <div><b>Mandi comparison</b><small>Explore market rates</small></div><i>→</i>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="crops">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">01 / KNOW YOUR CROP</div>
+          <h2>Every crop has a <em>story.</em></h2>
+          <p>Explore common Haryana crops and learn the basics of growing them.</p>
+        </div>
+        <a class="text-link desktop-link" href="#resources">View trusted resources →</a>
+      </div>
+      <div class="filter-row">
+        <div class="search-box"><span>⌕</span><input id="cropSearch" type="search"
+            placeholder="Search crops, e.g. wheat, mustard…"></div>
+        <div class="filter-buttons" id="cropFilters"><button class="filter active" data-filter="All">All
+            crops</button><button class="filter" data-filter="Rabi">Rabi</button><button class="filter"
+            data-filter="Kharif">Kharif</button><button class="filter" data-filter="Other">Other</button></div>
+      </div>
+      <div class="crop-grid" id="cropGrid"></div>
+      <p class="small-note">Crop guidance is general educational information. Local soil, variety, sowing date and
+        university recommendations may change the best practice.</p>
+    </section>
+
+    <section class="doctor-section" id="doctor">
+      <div class="section doctor-layout">
+        <div class="doctor-copy">
+          <div class="eyebrow light-eyebrow">02 / PLANT HEALTH ASSISTANT</div>
+          <h2>Something wrong<br>with your <em>crop?</em></h2>
+          <p>Choose a crop and describe what you can see. Kisan Sahayak will show possible causes and safe next steps to
+            investigate.</p>
+          <div class="doctor-warning">⚠ This tool is an educational symptom guide, not a confirmed diagnosis. Never
+            spray a pesticide based only on this result.</div>
+        </div>
+        <div class="doctor-panel">
+          <div class="panel-heading"><span class="panel-icon">✚</span>
+            <div><b>Crop symptom checker</b><small>Step 1 — Select the crop and symptom</small></div>
+          </div>
+          <label>SELECT YOUR CROP<select id="diseaseCrop">
+              <option value="wheat">Wheat</option>
+              <option value="rice">Paddy / Rice</option>
+              <option value="mustard">Mustard</option>
+              <option value="cotton">Cotton</option>
+              <option value="bajra">Bajra</option>
+              <option value="tomato">Tomato</option>
+            </select></label>
+          <label>WHAT ARE YOU NOTICING?<select id="symptomSelect">
+              <option value="yellow">Leaves turning yellow</option>
+              <option value="spots">Spots or patches on leaves</option>
+              <option value="wilting">Plant wilting or drying</option>
+              <option value="powder">White powder-like coating</option>
+              <option value="holes">Holes or insects on leaves</option>
+            </select></label>
+          <button class="btn btn-primary full-btn" id="checkDisease">Check possible causes <span>→</span></button>
+          <div id="diseaseResult" class="result-box" aria-live="polite"><span class="result-placeholder">Your guidance
+              will appear here after you submit the symptoms.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section water-section" id="water">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">03 / WATER MANAGEMENT</div>
+          <h2>Every drop <em>counts.</em></h2>
+          <p>Use these general practices to reduce avoidable water loss.</p>
+        </div>
+        <div class="water-badge">💧 WATER-WISE FARMING</div>
+      </div>
+      <div class="water-grid">
+        <article class="water-card"><span class="water-number">01</span>
+          <div class="water-icon">◉</div>
+          <h3>Check soil moisture</h3>
+          <p>Check moisture in the root zone before deciding to irrigate. Avoid watering only by habit or calendar.</p>
+        </article>
+        <article class="water-card"><span class="water-number">02</span>
+          <div class="water-icon">⌁</div>
+          <h3>Choose efficient methods</h3>
+          <p>Drip or sprinkler irrigation may improve water-use efficiency where suitable for the crop and field.</p>
+        </article>
+        <article class="water-card"><span class="water-number">03</span>
+          <div class="water-icon">↗</div>
+          <h3>Follow crop stage</h3>
+          <p>Water needs change through the crop cycle. Use crop-specific HAU or KVK recommendations.</p>
+        </article>
+      </div>
+      <div class="water-callout">
+        <div><b>Remember</b>
+          <p>Too much water can harm roots and waste energy. Too little can stress the crop. Match irrigation to soil,
+            crop stage and weather.</p>
+        </div><a class="btn btn-dark" href="https://hau.ac.in/" target="_blank" rel="noopener">Visit HAU website ↗</a>
+      </div>
+    </section>
+
+    <section class="market-section" id="markets">
+      <div class="section market-layout">
+        <div class="market-copy">
+          <div class="eyebrow light-eyebrow">04 / MARKET INTELLIGENCE</div>
+          <h2>Know the rate.<br><em>Choose wisely.</em></h2>
+          <p>Compare market information before you buy inputs or sell your produce. Always check the date, quality,
+            quantity and transport cost.</p>
+          <div class="market-note"><b>Price transparency matters.</b><span>Official mandi prices can change daily and
+              may vary by grade, variety and arrival volume.</span></div>
+          <a class="btn btn-light" href="https://agmarknet.gov.in/" target="_blank" rel="noopener">Open AGMARKNET ↗</a>
+        </div>
+        <div class="market-panel">
+          <div class="panel-heading"><span class="panel-icon">₹</span>
+            <div><b>Mandi price comparison</b><small>Illustrative interface — not live market data</small></div>
+          </div>
+          <div class="demo-alert">DEMO DATA <span>Replace with verified daily market feed before public use.</span>
+          </div>
+          <div class="market-controls"><label>COMMODITY<select id="marketCrop">
+                <option>Wheat</option>
+                <option>Mustard</option>
+                <option>Bajra</option>
+                <option>Paddy</option>
+                <option>Cotton</option>
+                <option>Maize</option>
+              </select></label><label>UNIT<select id="marketUnit">
+                <option value="quintal">Per quintal</option>
+                <option value="kg">Per kg</option>
+              </select></label></div>
+          <div class="market-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>MARKET</th>
+                  <th>DEMO MODAL RATE</th>
+                  <th>INDICATOR</th>
+                </tr>
+              </thead>
+              <tbody id="marketRows"></tbody>
+            </table>
+          </div>
+          <div class="market-foot">Illustrative sample figures only. They are not current offers or a recommendation to
+            trade.</div>
+          <a class="text-link" href="https://www.enam.gov.in/web/trading-details" target="_blank" rel="noopener">Check
+            e-NAM trading details →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tools-section" id="tools">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">05 / FARMER TOOLS</div>
+          <h2>Plan today. <em>Profit tomorrow.</em></h2>
+          <p>Simple tools to help you think through your next farming decision.</p>
+        </div>
+      </div>
+      <div class="tools-grid">
+        <article class="tool-card recommendation-card">
+          <div class="tool-top"><span class="tool-icon">✳</span><span class="tool-tag">CROP PLANNER</span></div>
+          <h3>What should I grow?</h3>
+          <p>Get a basic shortlist using your season, soil and water availability.</p>
+          <div class="form-grid"><label>SEASON<select id="planSeason">
+                <option value="Rabi">Rabi</option>
+                <option value="Kharif">Kharif</option>
+              </select></label><label>SOIL TYPE<select id="soilType">
+                <option value="alluvial">Alluvial</option>
+                <option value="sandy">Sandy</option>
+                <option value="clayey">Clayey</option>
+                <option value="loamy">Loamy</option>
+              </select></label><label class="wide">WATER AVAILABILITY<select id="waterLevel">
+                <option value="assured">Assured irrigation</option>
+                <option value="limited">Limited water</option>
+                <option value="rainfed">Mostly rain-fed</option>
+              </select></label></div>
+          <button class="btn btn-primary full-btn" id="recommendCrop">Suggest suitable crops →</button>
+          <div id="recommendResult" class="recommend-result">Your crop shortlist will appear here.</div>
+        </article>
+        <article class="tool-card" id="calculator">
+          <div class="tool-top"><span class="tool-icon">₹</span><span class="tool-tag">FARM ECONOMICS</span></div>
+          <h3>Profit calculator</h3>
+          <p>Estimate your possible returns. Enter your own local figures.</p>
+          <div class="form-grid"><label>LAND AREA (ACRES)<input id="landArea" type="number" min="0" step="0.1"
+                value="2"></label><label>YIELD (QUINTALS / ACRE)<input id="yieldPerAcre" type="number" min="0"
+                step="0.1" value="20"></label><label>SELLING PRICE (₹ / QUINTAL)<input id="sellingPrice" type="number"
+                min="0" value="2300"></label><label>TOTAL COST (₹)<input id="totalCost" type="number" min="0"
+                value="30000"></label></div>
+          <button class="btn btn-primary full-btn" id="calculateProfit">Calculate estimated profit →</button>
+          <div id="profitResult" class="profit-result" aria-live="polite">Enter your figures to estimate revenue and
+            profit.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section resources-section" id="resources">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">06 / TRUSTED INFORMATION</div>
+          <h2>Connected to <em>reliable sources.</em></h2>
+          <p>Use official and expert resources for decisions that affect your farm.</p>
+        </div>
+      </div>
+      <div class="resource-grid">
+        <a class="resource-card" href="https://hau.ac.in/" target="_blank" rel="noopener"><span>🎓</span>
+          <div><b>CCS Haryana Agricultural University</b><small>Research, crop recommendations and agricultural
+              education</small></div><i>↗</i>
+        </a>
+        <a class="resource-card" href="https://agmarknet.gov.in/" target="_blank" rel="noopener"><span>📊</span>
+          <div><b>AGMARKNET</b><small>Government agricultural market price information</small></div><i>↗</i>
+        </a>
+        <a class="resource-card" href="https://fasal.haryana.gov.in/" target="_blank" rel="noopener"><span>🏛</span>
+          <div><b>Meri Fasal Mera Byora</b><small>Haryana crop registration and farmer services</small></div><i>↗</i>
+        </a>
+        <a class="resource-card" href="https://www.enam.gov.in/" target="_blank" rel="noopener"><span>🤝</span>
+          <div><b>e-NAM</b><small>National Agriculture Market and trading information</small></div><i>↗</i>
+        </a>
+        <a class="resource-card" href="https://icar.gov.in/" target="_blank" rel="noopener"><span>🌿</span>
+          <div><b>ICAR</b><small>Research-based agricultural advisories and resources</small></div><i>↗</i>
+        </a>
+        <a class="resource-card" href="https://mausam.imd.gov.in/" target="_blank" rel="noopener"><span>🌦</span>
+          <div><b>India Meteorological Department</b><small>Official weather forecasts and warnings</small></div>
+          <i>↗</i>
+        </a>
+      </div>
+      <div class="helpline">
+        <div><span class="helpline-icon">☎</span>
+          <div><b>Need help from a government service?</b><small>Haryana Agriculture Department / Kisan Call Centre
+              details listed by the state portal.</small></div>
+        </div><a href="https://fasal.haryana.gov.in/" target="_blank" rel="noopener">Visit Haryana portal ↗</a>
+      </div>
+    </section>
+
+    <section class="closing-cta">
+      <div class="closing-leaf">✳</div>
+      <div>
+        <div class="eyebrow light-eyebrow">THE FUTURE OF FARMING STARTS HERE</div>
+        <h2>Strong farms build<br><em>a stronger Haryana.</em></h2>
+      </div><a class="btn btn-light" href="#home">Back to top ↑</a>
+    </section>
+  </main>
+
+
+  <section class="credits-section" id="credits">
+    <div class="credits-container">
+      <h2>Project Credits</h2>
+      <p class="credits-subtitle">
+        Developed with innovation and a vision for smarter agriculture.
+      </p>
+
+      <div class="credits-grid">
+        <div class="credit-card">
+          <span class="credit-icon">👨‍💻</span>
+          <h3>Students / Developers</h3>
+          <p>Tejas Sharma</p>
+          <p>Ankan Jana</p>
+        </div>
+
+        <div class="credit-card">
+          <span class="credit-icon">🏫</span>
+          <h3>Institution</h3>
+          <p>DAV Public School, RBE</p>
+          <p>New Delhi – 110061</p>
+        </div>
+      </div>
+
+      <p class="credits-project">Project: <strong>Kisan Sahayak</strong></p>
+      <p class="credits-copyright">
+        © 2026 Kisan Sahayak. All rights reserved.
+      </p>
+    </div>
+  </section>
+
+
+  <footer><a class="brand footer-brand" href="#home"><img class="brand-logo" src="assets/kisan-sahayak-logo.png"
+        alt="Kisan Sahayak farmer logo"><span>Kisan<span class="brand-light">Sahayak</span><small>SMART FARMING •
+          HARYANA</small></span></a>
+    <p>Built to support informed farming decisions.</p>
+    <div>© <span id="year"></span> Kisan Sahayak · Educational project prototype</div>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>
